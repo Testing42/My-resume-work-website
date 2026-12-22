@@ -1,58 +1,85 @@
 <template>
   <div>
-    <!-- Hero -->
+    <!-- Intro: slideshow flows straight into the greeting -->
     <section class="relative overflow-hidden">
       <div
-        class="absolute inset-0 bg-gradient-to-r from-brand-dark/30 via-brand/20 to-fuchsia-500/30 bg-[length:200%_200%] animate-gradient-x"
+        class="absolute inset-0 bg-gradient-to-b from-brand-dark/25 via-brand/10 to-transparent"
       ></div>
-      <div class="relative max-w-5xl mx-auto px-6 py-20 md:py-28 text-center animate-fade-up">
-        <p class="text-brand-light font-semibold tracking-widest uppercase text-sm mb-3">
-          Software Developer &amp; IT Professional
-        </p>
-        <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6">
-          Hi, I'm <span class="bg-gradient-to-r from-brand-light to-fuchsia-400 bg-clip-text text-transparent">Andres Morales</span>
-        </h1>
-        <p class="max-w-2xl mx-auto text-slate-300 text-lg leading-relaxed">
-          Based in the Columbus Metro Area. If you need a Software Developer, Systems Engineer,
-          Linux Admin, Windows Admin, Microsoft 365 admin, Powerapps Engineer, and DevOps — let's talk.
-        </p>
-        <div class="mt-8 flex justify-center gap-4">
-          <router-link
-            to="/contact"
-            class="px-6 py-3 rounded-xl bg-brand text-white font-semibold shadow-lg shadow-brand/40 hover:bg-brand-dark transition-colors"
-          >Get in touch</router-link>
-          <router-link
-            to="/codeSamples"
-            class="px-6 py-3 rounded-xl border border-white/20 text-slate-200 font-semibold hover:border-brand hover:text-brand-light transition-colors"
-          >View my work</router-link>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slideshow -->
-    <section class="max-w-3xl mx-auto px-6 mt-12 pb-12">
-      <div
-        class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50 aspect-[16/9] bg-surface-card"
-        role="region"
-        aria-label="Photo slideshow"
-      >
-        <transition name="slide" mode="out-in">
-          <img
-            :key="currentSlide"
-            :src="slides[currentSlide].src"
-            :alt="slides[currentSlide].alt"
-            class="w-full h-full object-cover"
-          />
-        </transition>
-        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+      <div class="relative max-w-4xl mx-auto px-6 pt-8 pb-16 md:pt-12 md:pb-24 animate-fade-up">
+        <!-- Slideshow -->
+        <div
+          class="relative rounded-3xl overflow-hidden border-4 border-black shadow-2xl shadow-black/50 aspect-[16/9] bg-surface-card"
+          role="region"
+          aria-label="Photo slideshow"
+        >
+          <transition name="slide" mode="out-in">
+            <img
+              :key="currentSlide"
+              :src="slides[currentSlide].src"
+              :alt="slides[currentSlide].alt"
+              class="w-full h-full object-cover"
+            />
+          </transition>
+          <div
+            class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"
+          ></div>
+          <p class="absolute bottom-4 left-5 right-28 text-sm text-white/85 truncate">
+            {{ slides[currentSlide].alt }}
+          </p>
           <button
-            v-for="(slide, i) in slides"
-            :key="i"
-            :aria-label="`Show slide ${i + 1}`"
-            class="w-2.5 h-2.5 rounded-full transition-all"
-            :class="i === currentSlide ? 'bg-brand w-6' : 'bg-white/40 hover:bg-white/70'"
-            @click="currentSlide = i"
-          ></button>
+            type="button"
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center transition-colors"
+            aria-label="Previous photo"
+            @click="prevSlide"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center transition-colors"
+            aria-label="Next photo"
+            @click="nextSlide"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <div class="absolute bottom-4 right-5 flex gap-2">
+            <button
+              v-for="(slide, i) in slides"
+              :key="i"
+              :aria-label="`Show slide ${i + 1}`"
+              class="w-2.5 h-2.5 rounded-full transition-all"
+              :class="i === currentSlide ? 'bg-brand w-6' : 'bg-white/40 hover:bg-white/70'"
+              @click="goTo(i)"
+            ></button>
+          </div>
+        </div>
+
+        <!-- Greeting -->
+        <div class="mt-16 md:mt-24 text-center">
+          <p class="text-brand-light font-semibold tracking-widest uppercase text-sm mb-3">
+            Software Developer &amp; IT Professional
+          </p>
+          <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6">
+            Hi, I'm <span class="bg-gradient-to-r from-brand-light to-fuchsia-400 bg-clip-text text-transparent">Andres Morales</span>
+          </h1>
+          <p class="max-w-2xl mx-auto text-slate-300 text-lg leading-relaxed">
+            Based in the Columbus Metro Area. If you need a Frontend Developer, Systems Developer,
+            Linux Admin, Windows Admin, Automation Developer, or AI Engineer — let's talk.
+          </p>
+          <div class="mt-12 md:mt-16 flex justify-center gap-4">
+            <router-link
+              to="/contact"
+              class="px-6 py-3 rounded-xl bg-brand text-white font-semibold shadow-lg shadow-brand/40 hover:bg-brand-dark transition-colors"
+            >Get in touch</router-link>
+            <router-link
+              to="/codeSamples"
+              class="px-6 py-3 rounded-xl border border-white/20 text-slate-200 font-semibold hover:border-brand hover:text-brand-light transition-colors"
+            >View my work</router-link>
+          </div>
         </div>
       </div>
     </section>
@@ -111,7 +138,7 @@ export default {
         {
           icon: '🧰',
           title: 'Key Programs Used',
-          body: 'Azure, AWS, VMware, Active Directory, Group Policy, Git, ServiceNow, Splunk, Ollama, Docker, SQL Databases, Azure Runbooks, Logic Apps, Powerautomate'
+          body: 'Azure, AWS, VMware, Active Directory, Group Policy, Git, ServiceNow, Splunk, Ollama, Docker, SQL Databases',
         },
         {
           icon: '🎓',
@@ -126,10 +153,25 @@ export default {
       ],
     };
   },
+  methods: {
+    goTo(i) {
+      this.currentSlide = (i + this.slides.length) % this.slides.length;
+      clearInterval(this.timer);
+      this.timer = setInterval(() => {
+        this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+      }, 7000);
+    },
+    prevSlide() {
+      this.goTo(this.currentSlide - 1);
+    },
+    nextSlide() {
+      this.goTo(this.currentSlide + 1);
+    },
+  },
   mounted() {
     this.timer = setInterval(() => {
       this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-    }, 4000);
+    }, 7000);
   },
   unmounted() {
     clearInterval(this.timer);
