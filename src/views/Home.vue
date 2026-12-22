@@ -68,7 +68,7 @@
           </h1>
           <p class="max-w-2xl mx-auto text-slate-300 text-lg leading-relaxed">
             Based in the Columbus Metro Area. If you need a Frontend Developer, Systems Developer,
-            Linux Admin, Windows Admin, Automation Developer, or AI Engineer — let's talk.
+            Linux Admin, Windows Admin, or Automation Developer — let's talk.
           </p>
           <div class="mt-12 md:mt-16 flex justify-center gap-4">
             <router-link
